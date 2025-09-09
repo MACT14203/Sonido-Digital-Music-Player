@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#060a0f" />
+  <title>Sonido Digital Player</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <span>Sonido Digital Player</span>
+      </div>
+      <button id="addTrackBtn" class="btn">➕ Añadir canción</button>
+    </header>
+
+    <!-- Galería -->
+    <section class="gallery" id="gallery"></section>
+
+    <!-- Player -->
+    <main class="player glass">
+      <div class="left">
+        <div class="art-wrap beat-glow">
+          <img id="cover" alt="Portada actual" />
+          <div class="ring"></div>
+        </div>
+        <div class="artist-info">
+          <img id="artistPhoto" alt="Foto del artista" />
+          <div>
+            <div id="title" class="meta-title">Título</div>
+            <div id="artist" class="meta-artist">Artista</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="right">
+        <canvas id="visualizer" width="900" height="220" aria-label="Gráfica de sonido"></canvas>
+
+        <!-- Barra de progreso -->
+        <div class="progress">
+          <span id="current">0:00</span>
+          <div id="bar"><div id="progress"><div id="knob"></div></div></div>
+          <span id="duration">0:00</span>
+        </div>
+
+        <!-- Letras / Descripción -->
+        <div class="lyrics glass">
+          <div class="lyrics-track" id="lyricsTrack"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Botones flotantes modo exhibición -->
+  <button id="fabExhibit" class="fab glow">Exhibición</button>
+  <button id="fabExit" class="fab fab-exit glow" hidden>Salir</button>
+
+  <!-- Toast -->
+  <div id="toast" class="toast" hidden></div>
+
+  <audio id="audio" preload="metadata"></audio>
+
+  <script defer src="script.js?v=4"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js?ver=4'));
+    }
+  </script>
+</body>
+</html>
